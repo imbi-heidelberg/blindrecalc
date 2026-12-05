@@ -25,9 +25,9 @@ get_nmat_chisq <- function(design, n1, allocation, ...) {
 
 # Helper function that calculates the probability for all possible
 # total sample sizes based on n1 and nuisance
-n_distrib_chisq <- function(design, n1, nuisance, allocation, ...) {
-  p_e <- nuisance + design@delta / (1 + design@r)
-  p_c <- p_e - design@delta
+n_distrib_chisq <- function(design, n1, nuisance, allocation, delta = design@delta, ...) {
+  p_e <- nuisance + delta / (1 + design@r)
+  p_c <- p_e - delta
   n_c1 <- ceiling(n1 / (design@r + 1))
   n_e1 <- ceiling(n1 - n_c1)
 
@@ -35,7 +35,7 @@ n_distrib_chisq <- function(design, n1, nuisance, allocation, ...) {
 
   for (i in 0:n_c1) {
     for (j in 0:n_e1) {
-      if (i + j == 0 | i +j == n1) next
+      if (i + j == 0 | i + j == n1) next
       p1 <- i / n_c1
       p2 <- j / n_e1
       p_hat <- (i + j) / (n_c1 + n_e1)

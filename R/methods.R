@@ -84,7 +84,7 @@ setGeneric("pow", function(design, n1, nuisance, recalculation, ...) {
 #'
 #'
 #' @export
-setGeneric("n_dist", function(design, n1, nuisance, summary = TRUE, plot = FALSE, ...) {
+setGeneric("n_dist", function(design, n1, nuisance, delta = design@delta, summary = TRUE, plot = FALSE, ...) {
   standardGeneric("n_dist")
 })
 

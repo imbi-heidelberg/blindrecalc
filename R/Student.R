@@ -228,7 +228,7 @@ setMethod("pow", signature("Student"),
 #' @rdname n_dist.Student
 #' @export
 setMethod("n_dist", signature("Student"),
-          function(design, n1, nuisance, summary = TRUE, plot = FALSE, iters = 1e4,
+          function(design, n1, nuisance, delta = design@delta, summary = TRUE, plot = FALSE, iters = 1e4,
                    seed = NULL, range = 0, allocation = c("approximate", "exact"), ...) {
             if (length(nuisance) > 1 && length(n1) > 1) {
               stop("Only one of n1 and nuisance can have length > 1.")
@@ -240,13 +240,13 @@ setMethod("n_dist", signature("Student"),
             # create data frame that includes the simulated sample sizes
             if (length(n1) == 1) {
               n <- sapply(nuisance, function(sigma)
-                simulation(design, n1, sigma, recalculation = TRUE, design@delta, iters, seed, allocation, ...)$sample_sizes)
+                simulation(design, n1, sigma, recalculation = TRUE, delta, iters, seed, allocation, ...)$sample_sizes)
               n <- data.frame(n)
               for (i in 1:ncol(n))
                 colnames(n)[i] <- paste(expression(sigma),"=",nuisance[i])
             } else if (length(nuisance) == 1) {
               n <- sapply(n1, function(n1)
-                simulation(design, n1, nuisance, recalculation = TRUE, design@delta, iters, seed, allocation, ...)$sample_sizes)
+                simulation(design, n1, nuisance, recalculation = TRUE, delta, iters, seed, allocation, ...)$sample_sizes)
               n <- data.frame(n)
               for (i in 1:ncol(n))
                 colnames(n)[i] <- paste(expression(n_1),"=",n1[i])

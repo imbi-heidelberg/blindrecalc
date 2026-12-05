@@ -175,7 +175,7 @@ setMethod("pow", signature("ChiSquare"),
 #' @rdname n_dist.ChiSquare
 #' @export
 setMethod("n_dist", signature("ChiSquare"),
-          function(design, n1, nuisance, summary = TRUE, plot = FALSE,
+          function(design, n1, nuisance, delta = design@delta, summary = TRUE, plot = FALSE,
                    allocation = c("exact", "approximate"), ...) {
             allocation <- match.arg(allocation)
             # Check if input is valid
@@ -196,7 +196,7 @@ setMethod("n_dist", signature("ChiSquare"),
               stop("Only one of n1 and nuisance can have length > 1.")
             } else if (length(n1) == 1) {
               # Calculate possible total sample sizes and probabilities
-              out <- lapply(nuisance, function(x) n_distrib_chisq(design, n1, x, allocation, ...))
+              out <- lapply(nuisance, function(x) n_distrib_chisq(design, n1, x, allocation, delta, ...))
               out <- Map(cbind, out, nuisance = nuisance)
               out <- do.call("rbind", out)
               out <- with(out, data.frame(n = rep(n, prob * 10000), p = rep(nuisance, prob * 10000)))
@@ -211,7 +211,7 @@ setMethod("n_dist", signature("ChiSquare"),
                 out.list
               }
             } else {
-              out <- lapply(n1, function(x) n_distrib_chisq(design, x, nuisance, allocation, ...))
+              out <- lapply(n1, function(x) n_distrib_chisq(design, x, nuisance, allocation, delta, ...))
               out <- Map(cbind, out, n1 = n1)
               out <- do.call("rbind", out)
               out <- with(out, data.frame(n = rep(n, prob * 10000), n1 = rep(n1, prob * 10000)))

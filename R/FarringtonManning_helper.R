@@ -23,9 +23,9 @@ get_nmat_fm <- function(design, n1, allocation, ...) {
 
 # Helper function that calculates the probability for all possible
 # total sample sizes based on n1 and nuisance
-n_distrib_fm <- function(design, n1, nuisance, allocation, ...) {
-  p_e <- nuisance + design@delta / (1 + design@r)
-  p_c <- p_e - design@delta
+n_distrib_fm <- function(design, n1, nuisance, allocation, delta = design@delta, ...) {
+  p_e <- nuisance + delta / (1 + design@r)
+  p_c <- p_e - delta
   n_c1 <- ceiling(n1 / (design@r + 1))
   n_e1 <- ceiling(n1 - n_c1)
 

@@ -89,18 +89,18 @@ test_that("Smaller power requires smaller sample sizes", {
                           delta_NI = 0, n_max = Inf)
 
   expect_lte(
-    mean(unlist(n_dist(design4, 10, 5, FALSE, FALSE))),
-    mean(unlist(n_dist(design3, 10, 5, FALSE, FALSE)))
+    mean(unlist(n_dist(design4, 10, 5, design4@delta, FALSE, FALSE))),
+    mean(unlist(n_dist(design3, 10, 5, design3@delta, FALSE, FALSE)))
   )
 
   expect_lte(
-    mean(unlist(n_dist(design3, 10, 5, FALSE, FALSE))),
-    mean(unlist(n_dist(design2, 10, 5, FALSE, FALSE)))
+    mean(unlist(n_dist(design3, 10, 5, design3@delta, FALSE, FALSE))),
+    mean(unlist(n_dist(design2, 10, 5, design2@delta, FALSE, FALSE)))
   )
 
   expect_lte(
-    mean(unlist(n_dist(design2, 10, 5, FALSE, FALSE))),
-    mean(unlist(n_dist(design1, 10, 5, FALSE, FALSE)))
+    mean(unlist(n_dist(design2, 10, 5, design2@delta, FALSE, FALSE))),
+    mean(unlist(n_dist(design1, 10, 5, design1@delta, FALSE, FALSE)))
   )
 
 })
