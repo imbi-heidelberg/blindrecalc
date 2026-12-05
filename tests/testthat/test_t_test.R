@@ -212,3 +212,17 @@ test_that("nmax cannot be smaller than n1", {
   expect_error(n_dist(d, n1 = 3, nuisance = 5.5))
   expect_error(adjusted_alpha(d, n1 = 3, nuisance = 5.5, recalculation = TRUE))
 })
+
+test_that("Student exact simulation terminates", {
+  d <- setupStudent(alpha = 0.025, beta = 0.1, r = 1, delta = 0.5, delta_NI = 0,
+                  alternative = "greater", n_max = 50)
+
+  expect_equal(
+    toer(
+      d, n1 = 10, nuisance = 1, recalculation = TRUE, 
+      iters = 50, seed = 1, allocation = "exact"),
+    0,
+    tolerance = 0.01
+  )
+})
+

@@ -67,7 +67,8 @@ simulation <- function(design, n1, nuisance, recalculation = TRUE, delta_true,
     n_recalc <- ceiling(1 / alloc * (stats::qnorm(1 - design@alpha) + stats::qnorm(1 - design@beta))^2 /
       (design@delta - design@delta_NI)^2 * var_hat)
     if (allocation == "exact") {
-      while ((sum(n_recalc %% (design@r + 1) != 0) > 0)) n_recalc <- n_recalc + 1
+      k <- design@r + 1
+      n_recalc <- ceiling(n_recalc / k) * k
     }
     n <- sapply(n_recalc, function(m) min(design@n_max, max(m, n1)))
   }
