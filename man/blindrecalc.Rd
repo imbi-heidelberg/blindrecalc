@@ -20,6 +20,7 @@ The Farrington Manning test covers non-inferiority trials with binary endpoint.
 Useful links:
 \itemize{
   \item \url{https://github.com/imbi-heidelberg/blindrecalc}
+  \item Report bugs at \url{https://github.com/imbi-heidelberg/blindrecalc/issues}
 }
 
 }
@@ -28,6 +29,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Lukas Baumann \email{baumann@imbi.uni-heidelberg.de} (\href{https://orcid.org/0000-0001-7931-7470}{ORCID})
   \item Maximilian Pilz \email{maximilian.pilz@itwm.fraunhofer.de} (\href{https://orcid.org/0000-0002-9685-1613}{ORCID})
 }
 

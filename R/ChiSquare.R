@@ -154,6 +154,7 @@ setMethod("pow", signature("ChiSquare"),
 #' nuisance parameter or of n1.
 #'
 #' @template methods_chisquare
+#' @template delta
 #' @template summary
 #' @template plot
 #' @template allocation_chisquare

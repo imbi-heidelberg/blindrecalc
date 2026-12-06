@@ -47,8 +47,8 @@ Collate:
     FarringtonManning.R 
     FarringtonManning_helper.R
     RcppExports.R
-RoxygenNote: 7.3.3
 LinkingTo: 
     Rcpp
 VignetteBuilder: knitr
 BugReports: https://github.com/imbi-heidelberg/blindrecalc/issues
+Config/roxygen2/version: 8.0.0

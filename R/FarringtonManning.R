@@ -156,6 +156,7 @@ function(design, n1, nuisance, recalculation,
 #' nuisance parameter or of n1.
 #'
 #' @template methods_fm
+#' @template delta
 #' @template summary
 #' @template plot
 #' @template allocation

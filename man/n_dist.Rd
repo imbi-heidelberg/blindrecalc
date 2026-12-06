@@ -4,7 +4,15 @@
 \alias{n_dist}
 \title{Distribution of the Sample Size}
 \usage{
-n_dist(design, n1, nuisance, summary = TRUE, plot = FALSE, ...)
+n_dist(
+  design,
+  n1,
+  nuisance,
+  delta = design@delta,
+  summary = TRUE,
+  plot = FALSE,
+  ...
+)
 }
 \arguments{
 \item{design}{object of class \code{TestStatistic} created by \code{setup}}

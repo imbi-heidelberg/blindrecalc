@@ -204,6 +204,7 @@ setMethod("pow", signature("Student"),
 #' nuisance parameter or of n1.
 #'
 #' @template methods_student
+#' @template delta
 #' @template summary
 #' @template plot
 #' @template iters

@@ -8,6 +8,7 @@
   design,
   n1,
   nuisance,
+  delta = design@delta,
   summary = TRUE,
   plot = FALSE,
   iters = 10000,
@@ -26,6 +27,9 @@
 
 \item{nuisance}{Value of the nuisance parameter. For the
 Student's t-test this is the variance.}
+
+\item{delta}{effect size under which the sample size distribution is computed
+default value is \code{design@delta}}
 
 \item{summary}{Is a summary of the sample size distribution desired?
 Otherwise, a vector with sample sizes is returned.}

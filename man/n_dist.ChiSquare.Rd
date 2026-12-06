@@ -8,6 +8,7 @@
   design,
   n1,
   nuisance,
+  delta = design@delta,
   summary = TRUE,
   plot = FALSE,
   allocation = c("exact", "approximate"),
@@ -23,6 +24,9 @@
 
 \item{nuisance}{Value of the nuisance parameter in (0,1). For the
 Chi-Squared test this is the overall response rate.}
+
+\item{delta}{effect size under which the sample size distribution is computed
+default value is \code{design@delta}}
 
 \item{summary}{Is a summary of the sample size distribution desired?
 Otherwise, a vector with sample sizes is returned.}
